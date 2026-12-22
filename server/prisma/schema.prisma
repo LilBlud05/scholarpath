@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // or "sqlite" / "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  ACCOUNTANT
+  STUDENT
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+enum FeeStatus {
+  PAID
+  PENDING
+  OVERDUE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Hashed with bcrypt
+  name      String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+}
+
+model Teacher {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String
+  email     String   @unique
+  subject   String
+  phone     String?
+  createdAt DateTime @default(now())
+}
+
+model Student {
+  id          String       @id @default(uuid())
+  admissionNo String       @unique
+  firstName   String
+  lastName    String
+  email       String?      @unique
+  className   String
+  parentPhone String?
+  attendance  Attendance[]
+  fees        Fee[]
+  createdAt   DateTime     @default(now())
+}
+
+model Attendance {
+  id        String           @id @default(uuid())
+  date      DateTime
+  status    AttendanceStatus
+  studentId String
+  student   Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime         @default(now())
+
+  @@unique([studentId, date])
+}
+
+model Fee {
+  id        String    @id @default(uuid())
+  term      String
+  amount    Float
+  status    FeeStatus @default(PENDING)
+  dueDate   DateTime
+  studentId String
+  student   Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+}
