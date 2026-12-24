@@ -4,10 +4,9 @@ meta {
     seq: 3
 }
 
-post {
+get {
     url: {{baseUrl}}/auth/me
-    body: json
-    auth: none
+    auth: bearer
 }
 
 auth:bearer {
