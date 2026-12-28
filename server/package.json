@@ -2,6 +2,7 @@
   "name": "scholarpath-server",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

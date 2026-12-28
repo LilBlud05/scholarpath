@@ -1,0 +1,15 @@
+meta {
+    name: Update Student
+    type: http
+    seq: 4
+}
+
+put {
+    url: {{baseUrl}}/students/{{studentId}}
+    body: json
+    auth: bearer
+}
+
+auth:bearer {
+    token: {{token}}
+}
